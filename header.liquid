@@ -1,0 +1,37 @@
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <a href="/" class="logo">{{ section.settings.logo_text | default: 'HomeTech' }}</a>
+      <nav>
+        <ul>
+          <li><a href="/collections/all">Shop All</a></li>
+          <li><a href="/collections/home">Home</a></li>
+          <li><a href="/collections/tech">Tech</a></li>
+          <li><a href="/pages/about">About</a></li>
+        </ul>
+      </nav>
+      <div class="cart-icon">
+        <a href="/cart">
+          🛒
+          {% if cart.item_count > 0 %}
+            <span class="cart-count">{{ cart.item_count }}</span>
+          {% endif %}
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo Text",
+      "default": "HomeTech"
+    }
+  ]
+}
+{% endschema %}
