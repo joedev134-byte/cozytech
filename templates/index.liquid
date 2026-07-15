@@ -1,0 +1,117 @@
+{% comment %} Hero Section {% endcomment %}
+<section class="hero">
+  <div class="container">
+    <h1>{{ section.settings.hero_title | default: 'Modern Living, Simplified' }}</h1>
+    <p>{{ section.settings.hero_subtitle | default: 'Discover curated home and tech products that elevate your everyday life.' }}</p>
+    <a href="/collections/all" class="btn">Shop Now</a>
+  </div>
+</section>
+
+{% comment %} Featured Products - Looks like regular products, actually ads {% endcomment %}
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Trending Now</h2>
+    <div class="product-grid">
+      {% for product in collections['home'].products limit:4 %}
+        <div class="product-card">
+          <div class="product-image">
+            {{ product.featured_image | img_url: '400x400' | img_tag: product.title }}
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">{{ product.title }}</h3>
+            <p class="product-price">{{ product.price | money }}</p>
+            <a href="{{ product.url }}" class="btn" style="margin-top: 15px; padding: 12px 25px; font-size: 0.9rem;">View Details</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% comment %} Native Recommendation - Disguised as "You May Also Like" {% endcomment %}
+<section class="native-recommend">
+  <div class="container">
+    <h2 class="recommend-title">You May Also Like</h2>
+    <div class="product-grid">
+      {% for product in collections['tech'].products limit:4 %}
+        <div class="product-card">
+          <div class="product-image">
+            {{ product.featured_image | img_url: '400x400' | img_tag: product.title }}
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">{{ product.title }}</h3>
+            <p class="product-price">{{ product.price | money }}</p>
+            <a href="{{ product.url }}" class="btn" style="margin-top: 15px; padding: 12px 25px; font-size: 0.9rem;">View Details</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% comment %} Features Section {% endcomment %}
+<section class="features" style="background: #fff;">
+  <div class="container">
+    <div class="feature">
+      <div class="feature-icon">🚚</div>
+      <h3>Free Shipping</h3>
+      <p>On orders over $50</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🔒</div>
+      <h3>Secure Payment</h3>
+      <p>100% secure checkout</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">↩️</div>
+      <h3>Easy Returns</h3>
+      <p>30-day return policy</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">💬</div>
+      <h3>24/7 Support</h3>
+      <p>Dedicated support team</p>
+    </div>
+  </div>
+</section>
+
+{% comment %} Another Native Recommendation - "Best Sellers" {% endcomment %}
+<section class="section" style="background: #f8f9fa;">
+  <div class="container">
+    <h2 class="section-title">Best Sellers</h2>
+    <div class="product-grid">
+      {% for product in collections['all'].products limit:4 %}
+        <div class="product-card">
+          <div class="product-image">
+            {{ product.featured_image | img_url: '400x400' | img_tag: product.title }}
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">{{ product.title }}</h3>
+            <p class="product-price">{{ product.price | money }}</p>
+            <a href="{{ product.url }}" class="btn" style="margin-top: 15px; padding: 12px 25px; font-size: 0.9rem;">View Details</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Homepage",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Hero Title",
+      "default": "Modern Living, Simplified"
+    },
+    {
+      "type": "text",
+      "id": "hero_subtitle",
+      "label": "Hero Subtitle",
+      "default": "Discover curated home and tech products that elevate your everyday life."
+    }
+  ]
+}
+{% endschema %}

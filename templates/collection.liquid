@@ -1,0 +1,65 @@
+<section class="section" style="padding: 60px 0;">
+  <div class="container">
+    <h1 style="font-size: 2.5rem; margin-bottom: 20px; color: #2c3e50;">{{ collection.title }}</h1>
+    <p style="margin-bottom: 40px; color: #666;">{{ collection.description }}</p>
+    
+    {% comment %} Main Collection Grid {% endcomment %}
+    <div class="product-grid" style="margin-bottom: 60px;">
+      {% for product in collection.products %}
+        <div class="product-card">
+          <div class="product-image">
+            {{ product.featured_image | img_url: '400x400' | img_tag: product.title }}
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">{{ product.title }}</h3>
+            <p class="product-price">{{ product.price | money }}</p>
+            <a href="{{ product.url }}" class="btn" style="margin-top: 15px; padding: 12px 25px; font-size: 0.9rem;">View Details</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    
+    {% comment %} Native Recommendation: "Related Collections" {% endcomment %}
+    <div style="background: #f8f9fa; padding: 40px; border-radius: 15px; margin-bottom: 40px;">
+      <h2 style="text-align: center; font-size: 1.5rem; margin-bottom: 30px; color: #2c3e50;">Explore Related Collections</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+        {% for coll in collections limit:4 %}
+          {% unless coll.id == collection.id %}
+            <a href="{{ coll.url }}" style="display: block; padding: 30px; background: #fff; border-radius: 10px; text-align: center; text-decoration: none; transition: transform 0.3s;">
+              <h4 style="margin-bottom: 10px; color: #2c3e50;">{{ coll.title }}</h4>
+              <p style="color: #666; font-size: 0.9rem;">{{ coll.all_products_count }} products</p>
+            </a>
+          {% endunless %}
+        {% endfor %}
+      </div>
+    </div>
+    
+    {% comment %} Native Recommendation: "You Might Also Like" {% endcomment %}
+    <div>
+      <h2 class="section-title">You Might Also Like</h2>
+      <div class="product-grid">
+        {% for product in collections['all'].products limit:4 %}
+          {% unless collection.products contains product %}
+            <div class="product-card">
+              <div class="product-image">
+                {{ product.featured_image | img_url: '400x400' | img_tag: product.title }}
+              </div>
+              <div class="product-info">
+                <h3 class="product-title">{{ product.title }}</h3>
+                <p class="product-price">{{ product.price | money }}</p>
+                <a href="{{ product.url }}" class="btn" style="margin-top: 15px; padding: 12px 25px; font-size: 0.9rem;">View Details</a>
+              </div>
+            </div>
+          {% endunless %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Page",
+  "settings": []
+}
+{% endschema %}

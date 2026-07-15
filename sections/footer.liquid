@@ -1,0 +1,59 @@
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>{{ section.settings.footer_title | default: 'HomeTech' }}</h4>
+        <p>{{ section.settings.footer_description | default: 'Premium home and tech products for modern living.' }}</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="/collections/all">Shop All</a></li>
+          <li><a href="/collections/home">Home Collection</a></li>
+          <li><a href="/collections/tech">Tech Collection</a></li>
+          <li><a href="/pages/about">About Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Service</h4>
+        <ul>
+          <li><a href="/pages/contact">Contact Us</a></li>
+          <li><a href="/pages/shipping-policy">Shipping Info</a></li>
+          <li><a href="/pages/refund-policy">Returns & Refunds</a></li>
+          <li><a href="/pages/faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p>Get exclusive deals and updates.</p>
+        <form action="/contact" method="post">
+          <input type="email" name="contact[email]" placeholder="Your email" style="width: 100%; padding: 12px; margin-top: 10px; border: none; border-radius: 5px;">
+          <button type="submit" style="width: 100%; padding: 12px; margin-top: 10px; background: #3498db; color: #fff; border: none; border-radius: 5px; cursor: pointer;">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>&copy; {{ 'now' | date: "%Y" }} {{ shop.name }}. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "footer_title",
+      "label": "Footer Title",
+      "default": "HomeTech"
+    },
+    {
+      "type": "textarea",
+      "id": "footer_description",
+      "label": "Footer Description",
+      "default": "Premium home and tech products for modern living."
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,97 @@
+<section class="section" style="padding: 60px 0;">
+  <div class="container">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;">
+      {% comment %} Product Image {% endcomment %}
+      <div style="background: #f8f9fa; border-radius: 15px; overflow: hidden;">
+        {{ product.featured_image | img_url: '800x800' | img_tag: product.title, style: 'width: 100%; height: auto;' }}
+      </div>
+      
+      {% comment %} Product Details {% endcomment %}
+      <div>
+        <h1 style="font-size: 2.5rem; margin-bottom: 20px; color: #2c3e50;">{{ product.title }}</h1>
+        <p style="font-size: 2rem; color: #e74c3c; font-weight: 700; margin-bottom: 30px;">{{ product.price | money }}</p>
+        
+        <div style="margin-bottom: 30px; line-height: 1.8; color: #555;">
+          {{ product.description }}
+        </div>
+        
+        <form action="/cart/add" method="post" style="margin-bottom: 30px;">
+          <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+          <button type="submit" class="btn" style="width: 100%; padding: 18px; font-size: 1.1rem;">Add to Cart</button>
+        </form>
+        
+        {% if product.variants.size > 1 %}
+          <div style="margin-bottom: 30px;">
+            <label style="display: block; margin-bottom: 10px; font-weight: 600;">Select Option:</label>
+            <select name="id" form="product-form" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;">
+              {% for variant in product.variants %}
+                <option value="{{ variant.id }}">{{ variant.title }} - {{ variant.price | money }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        {% endif %}
+        
+        <div style="display: flex; gap: 30px; padding: 20px 0; border-top: 1px solid #eee;">
+          <div>
+            <strong>Availability:</strong> 
+            {% if product.available %}In Stock{% else %}Out of Stock{% endif %}
+          </div>
+          <div>
+            <strong>SKU:</strong> {{ product.selected_or_first_available_variant.sku }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% comment %} Native Recommendation: "Frequently Bought Together" {% endcomment %}
+<section class="native-recommend">
+  <div class="container">
+    <h2 class="recommend-title">Frequently Bought Together</h2>
+    <div class="product-grid">
+      {% for product in collections['all'].products limit:4 %}
+        {% unless product.id == product.id %}
+          <div class="product-card">
+            <div class="product-image">
+              {{ product.featured_image | img_url: '400x400' | img_tag: product.title }}
+            </div>
+            <div class="product-info">
+              <h3 class="product-title">{{ product.title }}</h3>
+              <p class="product-price">{{ product.price | money }}</p>
+              <a href="{{ product.url }}" class="btn" style="margin-top: 15px; padding: 12px 25px; font-size: 0.9rem;">View Details</a>
+            </div>
+          </div>
+        {% endunless %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% comment %} Native Recommendation: "Customers Also Viewed" {% endcomment %}
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Customers Also Viewed</h2>
+    <div class="product-grid">
+      {% for product in collections['home'].products limit:4 %}
+        <div class="product-card">
+          <div class="product-image">
+            {{ product.featured_image | img_url: '400x400' | img_tag: product.title }}
+          </div>
+          <div class="product-info">
+            <h3 class="product-title">{{ product.title }}</h3>
+            <p class="product-price">{{ product.price | money }}</p>
+            <a href="{{ product.url }}" class="btn" style="margin-top: 15px; padding: 12px 25px; font-size: 0.9rem;">View Details</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Page",
+  "settings": []
+}
+{% endschema %}
